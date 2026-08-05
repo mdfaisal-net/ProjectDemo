@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Products - Local Shop</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Local Shop</h1>
+    <div class="topbar-right">
+      <span>Welcome, <%= username %></span>
+      <form method="POST" action="/logout">
+        <button type="submit" class="link-button">Log out</button>
+      </form>
+    </div>
+  </header>
+
+  <main class="product-grid">
+    <% products.forEach(product => { %>
+      <div class="product-card">
+        <img src="<%= product.image %>" alt="<%= product.name %>">
+        <h3><%= product.name %></h3>
+        <p class="description"><%= product.description %></p>
+        <p class="price">$<%= product.price.toFixed(2) %></p>
+      </div>
+    <% }) %>
+  </main>
+</body>
+</html>

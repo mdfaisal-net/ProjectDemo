@@ -1,0 +1,131 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f5f5f5;
+  color: #222;
+}
+
+.auth-container {
+  max-width: 360px;
+  margin: 80px auto;
+  padding: 32px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.auth-container h1 {
+  margin-bottom: 0;
+  color: #2a6f2a;
+}
+
+.auth-container form {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  margin-top: 16px;
+}
+
+.auth-container label {
+  margin-top: 12px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.auth-container input {
+  padding: 8px;
+  margin-top: 4px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.auth-container button,
+.link-button {
+  margin-top: 20px;
+  padding: 10px;
+  background: #2a6f2a;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.auth-container button:hover,
+.link-button:hover {
+  background: #235c23;
+}
+
+.error {
+  color: #c0392b;
+  font-size: 14px;
+}
+
+.hint {
+  margin-top: 16px;
+  font-size: 13px;
+  color: #666;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #2a6f2a;
+  color: #fff;
+  padding: 16px 32px;
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.link-button {
+  margin-top: 0;
+  background: #1f4f1f;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+  padding: 32px;
+}
+
+.product-card {
+  background: #fff;
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  text-align: center;
+}
+
+.product-card img {
+  width: 100%;
+  border-radius: 4px;
+  margin-bottom: 8px;
+}
+
+.product-card .description {
+  font-size: 13px;
+  color: #555;
+  min-height: 40px;
+}
+
+.product-card .price {
+  font-weight: bold;
+  color: #2a6f2a;
+  font-size: 16px;
+}
