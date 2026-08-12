@@ -64,9 +64,30 @@ app.post('/logout', (req, res) => {
   });
 });
 
+const SORT_OPTIONS = {
+  default: { param: '', label: 'Default', orderBy: 'id ASC' },
+  name_asc: { param: 'name_asc', label: 'Name (A–Z)', orderBy: 'name ASC, id ASC' },
+  name_desc: { param: 'name_desc', label: 'Name (Z–A)', orderBy: 'name DESC, id ASC' },
+  price_asc: { param: 'price_asc', label: 'Price (Low to High)', orderBy: 'price ASC, id ASC' },
+  price_desc: { param: 'price_desc', label: 'Price (High to Low)', orderBy: 'price DESC, id ASC' }
+};
+
+function normalizeSortParam(sortParam) {
+  const normalized = typeof sortParam === 'string' ? sortParam.trim() : '';
+  return Object.prototype.hasOwnProperty.call(SORT_OPTIONS, normalized) ? normalized : 'default';
+}
+
 app.get('/products', requireLogin, (req, res) => {
-  const products = db.prepare('SELECT * FROM products ORDER BY id').all();
-  res.render('products', { products, username: req.session.user.username });
+  const sortKey = normalizeSortParam(req.query.sort);
+  const orderBy = SORT_OPTIONS[sortKey].orderBy;
+
+  const products = db.prepare(`SELECT * FROM products ORDER BY ${orderBy}`).all();
+
+  res.render('products', {
+    products,
+    username: req.session.user.username,
+    sort: SORT_OPTIONS[sortKey].param
+  });
 });
 
 app.listen(PORT, () => {
