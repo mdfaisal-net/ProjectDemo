@@ -16,15 +16,31 @@
     </div>
   </header>
 
-  <main class="product-grid">
-    <% products.forEach(product => { %>
-      <div class="product-card">
-        <img src="<%= product.image %>" alt="<%= product.name %>">
-        <h3><%= product.name %></h3>
-        <p class="description"><%= product.description %></p>
-        <p class="price">$<%= product.price.toFixed(2) %></p>
-      </div>
-    <% }) %>
+  <main>
+    <form class="sort-row" method="GET" action="/products">
+      <label for="sort">Sort by:</label>
+      <select id="sort" name="sort" onchange="this.form.submit()">
+        <option value="" <%= !sort ? 'selected' : '' %>>Default</option>
+        <option value="name_asc" <%= sort === 'name_asc' ? 'selected' : '' %>>Name (A–Z)</option>
+        <option value="name_desc" <%= sort === 'name_desc' ? 'selected' : '' %>>Name (Z–A)</option>
+        <option value="price_asc" <%= sort === 'price_asc' ? 'selected' : '' %>>Price (Low to High)</option>
+        <option value="price_desc" <%= sort === 'price_desc' ? 'selected' : '' %>>Price (High to Low)</option>
+      </select>
+      <noscript>
+        <button type="submit">Apply</button>
+      </noscript>
+    </form>
+
+    <div class="product-grid">
+      <% products.forEach(product => { %>
+        <div class="product-card">
+          <img src="<%= product.image %>" alt="<%= product.name %>">
+          <h3><%= product.name %></h3>
+          <p class="description"><%= product.description %></p>
+          <p class="price">$<%= product.price.toFixed(2) %></p>
+        </div>
+      <% }) %>
+    </div>
   </main>
 </body>
 </html>
