@@ -129,3 +129,30 @@ body {
   color: #2a6f2a;
   font-size: 16px;
 }
+
+.sort-bar {
+  display: flex;
+  align-items: center;
+  padding: 16px 32px 0;
+  gap: 8px;
+}
+
+.sort-bar label {
+  font-size: 14px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.sort-bar select {
+  padding: 6px 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: pointer;
+  background: #fff;
+}
+
+.sort-bar select:focus {
+  outline: 2px solid #2a6f2a;
+  outline-offset: 2px;
+}

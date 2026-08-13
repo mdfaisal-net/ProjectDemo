@@ -64,9 +64,21 @@ app.post('/logout', (req, res) => {
   });
 });
 
+const VALID_SORTS = {
+  'default':    'id ASC',
+  'name-asc':   'name ASC',
+  'name-desc':  'name DESC',
+  'price-asc':  'price ASC',
+  'price-desc': 'price DESC',
+};
+
 app.get('/products', requireLogin, (req, res) => {
-  const products = db.prepare('SELECT * FROM products ORDER BY id').all();
-  res.render('products', { products, username: req.session.user.username });
+  const sort = Object.prototype.hasOwnProperty.call(VALID_SORTS, req.query.sort)
+    ? req.query.sort
+    : 'default';
+  const orderBy = VALID_SORTS[sort];
+  const products = db.prepare('SELECT * FROM products ORDER BY ' + orderBy).all();
+  res.render('products', { products, username: req.session.user.username, sort });
 });
 
 app.listen(PORT, () => {

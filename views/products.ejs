@@ -16,6 +16,19 @@
     </div>
   </header>
 
+  <div class="sort-bar">
+    <form method="GET" action="/products">
+      <label for="sort">Sort by:</label>
+      <select id="sort" name="sort" onchange="this.form.submit()">
+        <option value="default"<%= sort === 'default' ? ' selected' : '' %>>Default</option>
+        <option value="name-asc"<%= sort === 'name-asc' ? ' selected' : '' %>>Name A–Z</option>
+        <option value="name-desc"<%= sort === 'name-desc' ? ' selected' : '' %>>Name Z–A</option>
+        <option value="price-asc"<%= sort === 'price-asc' ? ' selected' : '' %>>Price Low–High</option>
+        <option value="price-desc"<%= sort === 'price-desc' ? ' selected' : '' %>>Price High–Low</option>
+      </select>
+    </form>
+  </div>
+
   <main class="product-grid">
     <% products.forEach(product => { %>
       <div class="product-card">
